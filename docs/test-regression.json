@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R01",
+    "name": "Phục vụ không thể hạ số món đã mang lên",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R02",
+    "name": "Thu ngân không thể hạ số món đã mang lên mà giữ số lượng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R03",
+    "name": "Hủy món đã phục vụ ghi hao hụt đúng một lần",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R04",
+    "name": "Phiên bản order cũ không được hủy",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R05",
+    "name": "Số tiền hiển thị cũ không được chốt",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R06",
+    "name": "Thanh toán đúng số tiền, trừ phần nguyên liệu còn lại",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R07",
+    "name": "Khoảng ngày không hợp lệ bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R08",
+    "name": "Không nhận giờ đặt bàn có múi giờ không hỗ trợ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R09",
+    "name": "Trả bàn đã nhận khách nhưng chưa tạo order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "R10",
+    "name": "Không trả bàn nếu có order đang mở",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  }
+]

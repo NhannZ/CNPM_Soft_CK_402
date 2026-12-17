@@ -1,0 +1,25 @@
+{
+  "passed": 20,
+  "checks": [
+    "Khởi tạo mới: chè phần, trà ml, nước chai",
+    "Chè 5 kg / 0,2 kg: chuyển thành 25 phần / 1 phần",
+    "Trà sau bán 0,5 lít: 14.500 ml / 250 ml",
+    "Nước suối giữ 4 chai, 40 chai tồn thực",
+    "Bảo toàn khả dụng tất cả món",
+    "Bảo toàn mức tồn tối thiểu chè và trà",
+    "Không sửa dòng chi tiết order hoặc hóa đơn cũ",
+    "Không sửa chứng từ lịch sử và đơn vị kg",
+    "Tạo phiếu chuyển đổi, nhật ký và vô hiệu mã cũ",
+    "Order mở tăng phiên bản nhưng giữ số phần",
+    "Khởi động lại không chuyển đổi lặp",
+    "Không cho nhập kho vào mã cũ",
+    "Không cho sửa mã cũ",
+    "Không cho phục vụ tự chuyển đơn vị",
+    "Từ chối hệ số vật lý sai",
+    "Từ chối khối lượng sang thể tích",
+    "Từ chối hệ số gây mất chính xác và rollback",
+    "Đổi kg sang g cho nguyên liệu tùy chọn, giữ khả dụng",
+    "Thanh toán trừ đúng 4 chai và 2 phần theo đơn vị mới",
+    "Kiểm tra toàn vẹn và số bảng"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "passed": 15,
+  "checks": [
+    "Order nháp chưa thể xác nhận phục vụ",
+    "Bốn món mới đều chưa lên",
+    "Hai món xanh, một vàng, một chưa lên",
+    "Tiến độ 5/8 phần và 2/4 món",
+    "Nháp có chỉ báo chưa lưu",
+    "Hoàn tác nháp đổi trạng thái",
+    "Màu nền thực sự khác nhau",
+    "Sau lưu vẫn ở phiếu gọi món và giữ trạng thái",
+    "Chế độ phục vụ mở rộng danh sách và giữ tiến độ",
+    "Quay lại gọi món không mất trạng thái",
+    "Sửa xác nhận đã lưu đổi xanh thành vàng",
+    "Mở lại order giữ trạng thái từ CSDL",
+    "Hoàn tất toàn bộ order",
+    "Thanh toán vẫn hoạt động",
+    "Không lỗi JavaScript"
+  ],
+  "method": "Chromium + ASGI TestClient; cơ sở dữ liệu tạm; giờ nhận món 12:00"
+}

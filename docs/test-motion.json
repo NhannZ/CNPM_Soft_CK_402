@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "checks": [
+    "Nội dung Tổng quan vẫn tồn tại trong giai đoạn rời trang",
+    "Độ mờ thay đổi thực tế trong chuyển cảnh",
+    "Hiệu ứng ripple xuất hiện tại nút menu",
+    "Thứ tự rời Tổng quan rồi vào Sơ đồ bàn",
+    "Ripple tự dọn sau hiệu ứng",
+    "Không dựng lại menu",
+    "Cuộn sidebar giữ nguyên 457px -> 457px",
+    "Reduced motion không chạy chuyển cảnh hoặc ripple",
+    "Không có lỗi JavaScript"
+  ],
+  "method": "Chromium + ASGI TestClient fetch bridge, temporary SQLite database"
+}

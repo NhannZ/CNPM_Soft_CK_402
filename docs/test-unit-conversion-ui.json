@@ -1,0 +1,15 @@
+{
+  "passed": 10,
+  "checks": [
+    "Định lượng (phần) hiển thị đúng",
+    "Định lượng (ml) hiển thị đúng",
+    "Định lượng (chai) hiển thị đúng",
+    "Không có nguyên liệu lưu lịch sử trong danh sách định lượng",
+    "Kho hiển thị 25 phần chè",
+    "Ẩn mã cũ mặc định",
+    "Có thể tra cứu mã cũ khi bật bộ lọc",
+    "Tự tính hệ số kg sang g",
+    "Đổi đơn vị thật từ giao diện, tồn 10.500 g",
+    "Không lỗi JavaScript"
+  ]
+}

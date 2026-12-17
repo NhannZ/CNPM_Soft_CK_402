@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Quán Ăn | Quản lý nội bộ</title>
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css?build=unit-conversion">
+  <link rel="stylesheet" href="/static/motion.css?build=stock-history">
+  <link rel="stylesheet" href="/static/experience.css?build=stock-history">
+  <link rel="stylesheet" href="/static/serving.css?build=stock-history">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h3 id="modal-title"></h3><button type="button" class="btn btn-light" onclick="closeModal()" aria-label="Đóng">×</button></div>
+    <div id="modal-body"></div><div id="modal-status" role="alert" hidden></div>
+  </dialog>
+  <!-- Khung đăng nhập: chỉnh nội dung và bố cục trực tiếp tại đây. -->
+  <template id="tpl-login">
+    <div class="login">
+      <section class="login-left">
+        <div class="brand"><div class="logo">S</div><div><strong>Soft Quán Ăn</strong><small>Restaurant management</small></div></div>
+        <div class="login-intro"><span class="login-kicker">QUẢN LÝ VẬN HÀNH</span><h1>Quản lý quán ăn, đơn giản mỗi ngày.</h1><p>Gọi món tại bàn, thanh toán, theo dõi nguyên liệu và doanh thu trên cùng một hệ thống.</p>
+        <div class="login-features"><span>01 · Phục vụ tại bàn</span><span>02 · Thanh toán</span><span>03 · Quản lý kho</span></div></div>
+        <p class="login-footer">Đồ án cuối kỳ · Nhóm Soft · HCMUE</p>
+      </section>
+      <section class="login-right">
+        <form class="login-card" id="login-form">
+          <div class="eyebrow">ĐĂNG NHẬP NỘI BỘ</div><h1>Chào mừng trở lại</h1><p class="muted mb-4">Sử dụng tài khoản nhân viên để tiếp tục.</p>
+          <label class="form-label" for="f-username">Tên đăng nhập</label><input id="f-username" name="username" class="form-control mb-3" value="admin" required autocomplete="username">
+          <label class="form-label" for="f-password">Mật khẩu</label><div class="password-wrap"><input id="f-password" name="password" type="password" class="form-control" required autocomplete="current-password"><button type="button" class="password-toggle" onclick="togglePassword(this)" aria-label="Hiện mật khẩu">Hiện</button></div>
+          <button class="btn btn-primary w-100 mt-4" type="submit">Đăng nhập</button>
+          <div class="notice"><strong>Tài khoản demo</strong><br>admin · phucvu · thungan · kho<br>Mật khẩu ban đầu: Soft@123</div>
+        </form>
+      </section>
+    </div>
+  </template>
+  <!-- Khung điều hướng chỉ được tạo một lần trong mỗi phiên đăng nhập. -->
+  <template id="tpl-shell">
+    <div class="layout">
+      <button class="mobile-overlay" type="button" aria-label="Đóng menu" onclick="toggleSidebar(false)"></button>
+      <aside class="sidebar" id="sidebar" aria-label="Điều hướng">
+        <div class="brand"><div class="logo">S</div><div><strong>Soft Quán Ăn</strong><small>Hệ thống nội bộ</small></div></div>
+        <nav id="navigation" class="nav-scroll" aria-label="Phân hệ"></nav>
+        <div class="bottom"><button class="nav-btn" onclick="changePassword()"><span>⚿</span>Đổi mật khẩu</button><button class="nav-btn" onclick="act(logout)"><span>↪</span>Đăng xuất</button></div>
+      </aside>
+      <main class="main" id="main">
+        <header class="topbar"><div class="topbar-left"><button class="btn btn-light mobile-menu" aria-label="Mở menu" aria-expanded="false" onclick="toggleSidebar()">☰</button><div><div class="top-caption">KHÔNG GIAN LÀM VIỆC</div><strong id="current-section"></strong></div></div>
+          <div class="topbar-right"><button type="button" id="shop-status" class="shop-status" aria-label="Giờ hoạt động"><i></i><span>Đang kiểm tra…</span></button><span class="date" id="today-label"></span><div class="user-chip"><div class="avatar" id="user-avatar"></div><div><strong id="user-name"></strong><div class="muted small" id="user-role"></div></div></div></div>
+        </header>
+        <div id="content" class="content" aria-live="polite"></div>
+      </main>
+    </div>
+  </template>
+  <template id="tpl-head"><div class="page-head"><div><div class="eyebrow">SOFT QUÁN ĂN · QUẢN LÝ NỘI BỘ</div><h1></h1><p class="muted"></p></div><div class="actions"></div></div></template>
+  <template id="tpl-panel"><section class="panel"><div class="section-title"><h2></h2><div class="panel-actions"></div></div><div class="panel-body"></div></section></template>
+  <template id="tpl-metric"><div class="metric"><small></small><strong></strong><div class="hint"></div></div></template>
+  <!-- Trang tổng quan và màn hình order: bố cục HTML, dữ liệu từ API. -->
+  <template id="tpl-dashboard">
+    <div>
+      <div class="hero"><h2 id="greeting"></h2><p>Quản lý quán ăn tại chỗ. Chọn sơ đồ bàn để bắt đầu phục vụ.</p><button class="btn btn-light mt-3" onclick="act(()=>navigate('tables'))">Mở sơ đồ bàn</button></div>
+      <div class="metrics" id="dashboard-metrics"></div>
+      <div class="metric-grid" id="dashboard-charts"></div>
+    </div>
+  </template>
+  <template id="tpl-order">
+    <div class="split order-layout">
+      <section class="panel"><div class="section-title"><h2>Chọn món</h2></div>
+        <div class="toolbar"><input class="form-control" id="dish-search" placeholder="Tìm món..." aria-label="Tìm món" oninput="drawMenu()"><select class="form-select" id="dish-cat" aria-label="Danh mục món" onchange="drawMenu()"><option value="">Tất cả danh mục</option></select></div><div class="menu-grid" id="menu-grid"></div>
+      </section>
+      <section class="panel cart-panel"><div class="section-title"><h2>Phiếu gọi món</h2><button type="button" id="serving-focus" class="btn btn-outline-primary mini" aria-pressed="false" onclick="toggleServingFocus()" hidden>Chế độ phục vụ</button></div>
+        <section id="serving-overview" class="serving-overview" aria-label="Tiến độ phục vụ">
+          <div class="serving-overview-head"><div><span class="serving-kicker">TIẾN ĐỘ PHỤC VỤ</span><strong id="serving-count">0/0 món</strong></div><span id="serving-percent" class="serving-percent">0%</span></div>
+          <div class="serving-track" role="progressbar" aria-label="Số phần đã lên" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="serving-fill"></div></div>
+          <div class="serving-meta"><span id="serving-portions">0/0 phần đã lên</span><span id="serving-save-state" role="status"></span></div>
+          <div class="serving-legend"><span><i class="waiting"></i>Chưa lên</span><span><i class="partial"></i>Một phần</span><span><i class="complete"></i>Đã lên đủ</span></div>
+          <p id="serving-hint" class="serving-hint"></p>
+        </section>
+        <div id="cart" tabindex="0" aria-label="Danh sách món đã gọi"></div>
+        <div class="serving-footer"><details id="order-note-wrap" class="serving-note-wrap"><summary>Ghi chú bàn</summary><textarea id="order-note" class="form-control mt-2" aria-label="Ghi chú bàn" rows="2" oninput="orderState.note=this.value;orderState.dirty=true;paintServingRows()"></textarea></details><div id="order-summary"></div><div id="order-actions" class="actions mt-2"></div></div>
+      </section>
+    </div>
+  </template>
+  <template id="tpl-serving-line">
+    <article class="line serving-line" data-status="waiting">
+      <div class="serving-line-top"><div class="serving-title"><span class="serving-status-icon" aria-hidden="true">○</span><div><div class="name"></div><small class="serving-price"></small></div></div><span class="serving-state"></span></div>
+      <div class="serving-fields"><div><label class="serving-label qty-label">SL gọi</label><input class="form-control qty-input" type="number" min="0" max="1000"></div><div><label class="serving-label served-label">Đã lên</label><input class="form-control served-input" type="number" min="0"></div><div class="serving-remaining"><small>Còn lại</small><b class="remaining-value"></b></div></div>
+      <div class="serving-line-actions"><button type="button" class="btn btn-outline-primary serving-plus">+1 phần</button><button type="button" class="btn serving-all"><span aria-hidden="true">✓</span> Đã lên đủ</button><button type="button" class="btn btn-light serving-undo">Hoàn tác nháp</button><button type="button" class="btn btn-outline-secondary serving-correct">Sửa xác nhận</button></div>
+      <details class="serving-note-wrap"><summary>Ghi chú món</summary><input class="form-control serving-note mt-1" placeholder="Ghi chú món"></details>
+      <small class="serving-row-hint"></small>
+    </article>
+  </template>
+  <!-- Mặt bằng mô phỏng: chỉnh các khu vực cố định và vị trí bàn tại đây. -->
+  <template id="tpl-floor-page">
+    <section class="floor-workspace">
+      <div class="floor-toolbar"><div><div class="floor-kicker">MẶT BẰNG PHỤC VỤ</div><h2>Chọn vị trí bàn</h2></div><div class="floor-tabs" role="group" aria-label="Chọn tầng" id="floor-tabs"></div></div>
+      <div class="floor-filter"><div class="floor-legend"><span><i class="dot empty"></i>Trống</span><span><i class="dot busy"></i>Đang phục vụ</span><span><i class="dot reserved"></i>Đã đặt</span><span><i class="dot joined"></i>Nhóm bàn</span></div><label for="capacity">Sức chứa tối thiểu</label><select id="capacity" class="form-select"><option value="0">Tất cả</option><option value="2">2 khách</option><option value="4">4 khách</option><option value="6">6 khách</option></select></div>
+      <div id="merge-toolbar" class="merge-toolbar" hidden>
+        <div class="merge-intro"><strong>Gộp bàn và order</strong><span>Chọn bàn trống hoặc đang phục vụ cùng tầng. Chỉ định bàn chính và dùng chung một hóa đơn.</span></div>
+        <div class="merge-actions"><button type="button" class="btn btn-outline-primary" id="merge-toggle">Gộp bàn</button></div>
+        <div id="merge-selection" class="merge-selection" hidden>
+          <div><small>Bàn đã chọn</small><strong id="merge-selected">Chưa chọn bàn</strong><span id="merge-capacity">0 chỗ</span><small id="merge-summary"></small></div>
+          <div class="merge-primary-field"><label for="merge-primary">Bàn chính</label><select id="merge-primary" class="form-select" aria-label="Chọn bàn chính" disabled></select></div>
+          <div class="merge-guest-field"><label for="merge-guests">Số khách</label><input id="merge-guests" class="form-control" type="number" min="1" step="1" value="8" required></div>
+          <button type="button" class="btn btn-primary" id="merge-submit" disabled>Xác nhận gộp</button>
+          <button type="button" class="btn btn-light" id="merge-cancel">Hủy chọn</button>
+        </div>
+      </div>
+      <div class="floor-scroll"><div id="floor-map" class="floor-map" aria-label="Sơ đồ vị trí bàn"></div></div>
+      <div class="floor-footer"><span>Chọn bàn trên mặt bằng để phục vụ, đặt chỗ hoặc xem order.</span><span id="floor-count"></span></div>
+    </section>
+  </template>
+  <template id="tpl-floor-ground"><div class="floor-architecture">
+    <div class="room-counter"><span>QUẦY THU NGÂN</span><i></i></div><div class="room-kitchen"><span>BẾP / RA MÓN</span><i></i></div><div class="room-aisle">LỐI ĐI</div><div class="room-window left"></div><div class="room-window right"></div><div class="room-entry">CỬA VÀO</div><div class="room-stairs">CẦU THANG ↑</div><div class="room-plant p1">✳</div><div class="room-plant p2">✳</div>
+    <div class="floor-slot" data-slot="0" style="--x:14%;--y:37%"></div><div class="floor-slot" data-slot="1" style="--x:36%;--y:37%"></div><div class="floor-slot" data-slot="2" style="--x:64%;--y:37%"></div><div class="floor-slot" data-slot="3" style="--x:86%;--y:37%"></div>
+    <div class="floor-slot" data-slot="4" style="--x:14%;--y:70%"></div><div class="floor-slot" data-slot="5" style="--x:36%;--y:70%"></div><div class="floor-slot" data-slot="6" style="--x:64%;--y:70%"></div><div class="floor-slot" data-slot="7" style="--x:86%;--y:70%"></div>
+  </div></template>
+  <template id="tpl-floor-upper"><div class="floor-architecture upper">
+    <div class="room-counter"><span>KHU PHỤC VỤ</span><i></i></div><div class="room-kitchen"><span>KHU CỬA SỔ</span><i></i></div><div class="room-aisle">LỐI ĐI</div><div class="room-window left"></div><div class="room-window right"></div><div class="room-entry">LỐI LÊN TẦNG</div><div class="room-stairs">CẦU THANG ↓</div><div class="room-plant p1">✳</div><div class="room-plant p2">✳</div>
+    <div class="floor-slot" data-slot="0" style="--x:25%;--y:36%"></div><div class="floor-slot" data-slot="1" style="--x:75%;--y:36%"></div><div class="floor-slot" data-slot="2" style="--x:25%;--y:69%"></div><div class="floor-slot" data-slot="3" style="--x:75%;--y:69%"></div>
+  </div></template>
+  <template id="tpl-floor-table"><button type="button" class="floor-table table-tile"><span class="chair c1"></span><span class="chair c2"></span><span class="chair c3"></span><span class="chair c4"></span><span class="chair c5"></span><span class="chair c6"></span><span class="table-surface"><span class="table-name"></span><span class="table-cap"></span><span class="table-status"></span></span><span class="table-info"></span></button></template>
+  <template id="tpl-operating"><div class="hours-layout">
+    <section class="hours-summary panel"><div class="floor-kicker">TRẠNG THÁI VẬN HÀNH</div><div class="hours-state"><span id="hours-dot" class="status-orb"></span><h2 id="hours-label"></h2></div><p id="hours-description" class="muted"></p><div class="hours-clock" id="hours-clock"></div><small>Giờ Việt Nam (UTC+7)</small><div class="hours-track"><i></i><b></b><i></i></div><div class="hours-labels"><span>Mở cửa<strong id="hours-open"></strong></span><span>Ngừng nhận món<strong id="hours-cutoff"></strong></span><span>Đóng cửa<strong id="hours-close"></strong></span></div><div id="hours-control" class="actions mt-4"></div></section>
+    <section class="panel hours-settings"><div class="section-title"><h2>Cấu hình giờ hoạt động</h2></div><form id="hours-form"><div class="form-grid"><div><label for="opening" class="form-label">Giờ mở cửa</label><input type="time" class="form-control" id="opening" name="opening" required></div><div><label for="closing" class="form-label">Giờ đóng cửa</label><input type="time" class="form-control" id="closing" name="closing" required></div><div><label for="lead" class="form-label">Ngừng nhận món trước</label><select class="form-select" id="lead" name="lead"><option value="30">30 phút</option><option value="60">60 phút</option></select></div></div><div class="notice">Sau giờ ngừng nhận món, nhân viên vẫn được phục vụ món đã gọi, hủy theo quyền và thanh toán. Không nhận thêm món hoặc khách mới.</div><button type="submit" class="btn btn-primary mt-3">Lưu giờ hoạt động</button></form></section>
+    <section class="panel hours-rules"><h2>Quy tắc đặt bàn</h2><p>Giờ đến phải nằm trong khoảng nhận món. Khi đóng thủ công, quán không nhận đặt bàn hôm nay; đặt cho ngày sau vẫn theo lịch hoạt động. Không tự động hủy đơn đang phục vụ.</p><p class="muted">Lịch áp dụng hàng ngày, không hỗ trợ ca qua đêm. Mỗi bàn có tối đa một đặt chỗ còn hiệu lực.</p></section>
+  </div></template>
+  <template id="tpl-prepared-stock"><section class="prepared-stock panel mt-3 p-3">
+    <h3 class="h6">Tồn kho riêng của món bán sẵn</h3>
+    <p class="muted small">Khả dụng = tồn khả dụng chia lượng dùng mỗi suất. Tồn đầu được lập phiếu nhập, không sửa trực tiếp số suất.</p>
+    <label class="form-label">Tên nguyên liệu / hàng bán<input class="form-control" name="stock_name" required maxlength="200"></label>
+    <div class="row g-3"><div class="col-sm-6"><label class="form-label w-100">Đơn vị kho<select class="form-select" name="unit" required></select></label></div>
+    <div class="col-sm-6"><label class="form-label w-100">Lượng dùng cho 1 suất<input class="form-control" type="number" name="usage" min="0.001" step="0.001" value="1" required></label></div>
+    <div class="col-sm-6"><label class="form-label w-100">Tồn đầu<input class="form-control" type="number" name="initial" min="0" step="0.001" value="0" required></label></div>
+    <div class="col-sm-6"><label class="form-label w-100">Tồn tối thiểu<input class="form-control" type="number" name="minimum" min="0" step="0.001" value="0" required></label></div>
+    <div class="col-sm-6"><label class="form-label w-100">Giá nhập / đơn vị (đ)<input class="form-control" type="number" name="cost" min="0" step="1" value="0" required></label></div></div>
+    <small class="muted">Ví dụ: 20 chai, dùng 1 chai/suất; 3000 ml, dùng 250 ml/suất.</small>
+  </section></template>
+  <script src="/static/motion.js?build=stock-history" defer></script>
+  <script src="/static/app.js?build=stock-history" defer></script>
+  <script src="/static/orders.js?build=stock-history" defer></script>
+  <script src="/static/serving.js?build=stock-history" defer></script>
+  <script src="/static/management.js?build=unit-conversion" defer></script>
+  <script src="/static/experience.js?build=stock-history" defer></script>
+  <script src="/static/start.js?build=stock-history" defer></script>
+</body>
+</html>

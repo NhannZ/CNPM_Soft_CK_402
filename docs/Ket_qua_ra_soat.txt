@@ -1,0 +1,48 @@
+KẾT QUẢ RÀ SOÁT VÀ CẬP NHẬT SẢN PHẨM
+
+Bổ sung mới nhất: xem Ket_qua_chuyen_doi_don_vi.txt. Các mục bên dưới ghi lại
+kết quả ở đợt rà soát lịch sử/kho trước đó; chính sách không đổi đơn vị cũ
+đã được thay bằng quy trình chuyển đổi có truy vết ở đợt hiện tại.
+
+1. Dữ liệu trong bản ZIP người dùng gửi
+Kiểm tra SQLite integrity_check: ok. 0 hóa đơn; 1 order đang mở, 4 dòng món;
+20 nhật ký, 2 phiếu kho; không có nhật ký Thanh toán. Không suy ra rằng hệ
+thống đã xóa các hóa đơn từng được tạo ở dự án khác. Trên bản sao của CSDL
+này, thử thanh toán order 688.000đ bằng API, đóng tiến trình và mở tiến
+trình khác; đọc lại 1 hóa đơn trị giá 688.000đ thành công. CSDL gốc không
+thay đổi (SHA-256 đối chiếu trùng). Không đóng gói dữ liệu đó hoặc dữ liệu
+thanh toán thử vào bản giao hàng. Các ZIP cũ có kèm quanan.db được kiểm tra
+cũng không chứa hóa đơn. Không thể khôi phục giao dịch không có trong nguồn.
+
+2. Thay đổi
+- Đường dẫn CSDL tuyệt đối; thông tin số hóa đơn/nhật ký khi startup.
+- Lịch sử mặc định tất cả; bộ lọc nhanh và số đếm toàn bộ; lọc báo cáo riêng.
+- Nhật ký không còn giới hạn 300 bản ghi ở giao diện nhỏ này.
+- Công cụ SQLite backup/info và bản sao trước lần khởi động đầu ngày.
+- 15 đơn vị, giữ nguyên đơn vị và lượng của dữ liệu cũ. Mẫu mới: chai và phần.
+- Thiết lập tồn riêng cho món bán sẵn mới hoặc chưa có định lượng, tạo phiếu
+  nhập nguyên liệu và công thức cùng giao dịch; thêm tồn đầu nguyên liệu và
+  nút nhập kho nhanh. Hiển thị lý do 0 suất. Không nhập số khả dụng trực tiếp.
+- Chặn đổi đơn vị nếu đã có lịch sử phiếu kho; chặn công thức dùng nguyên
+  liệu ngừng dùng. Báo cáo món dùng tên tại thời điểm gọi để giữ lịch sử.
+- Giữ hiệu ứng, gộp bàn, UC07, giờ hoạt động, quyền của 4 vai trò.
+
+3. Kiểm thử đã thực thi
+API cũ: 35 + 10 + 14 + 22 + 16 + 19 + 24 = 140/140 đạt; kịch bản chuyển
+đổi CSDL cũ đạt. Bổ sung 23/23 điều kiện API/tồn/lịch sử/sao lưu đạt.
+Tổng 163/163 ca/điều kiện API được ghi nhận trong các bộ trên; 1 kịch bản
+migration riêng. Chromium: 12/12 điều kiện UI mới, 9/9 kiểm tra chuyển động.
+Bộ UI gộp bàn cũ đạt 7 điều kiện đầu rồi đợt chạy tổng thể hết thời gian;
+chưa kết luận các điều kiện còn lại hoặc bộ UI UC07/hợp nhất/experience.
+Không sử dụng kết quả UI lưu từ các bản trước làm kết quả chạy lần này.
+Các phép thử dùng SQLite tạm và Chromium nối API qua ASGI TestClient.
+Chưa kiểm thử đầy đủ trên Windows, nhiều thiết bị, tải lớn.
+
+4. Đồng bộ báo cáo
+Giữ 21 bảng, không thêm bảng; cập nhật từ điển DON_VI_TINH (15 mã đơn vị),
+UC11, UC13, UC14, quy tắc tính khả dụng, UC10 (lọc tất cả và số đếm), UC20
+(nhật ký không giới hạn 300), thiết kế MH04/MH13/MH15–17, sao lưu ở chương 7,
+kết quả kiểm thử ở chương 6. Không mô tả giá trị tồn là số nhập trực tiếp
+trên món; món bán sẵn vẫn có nguyên liệu hàng tồn và định lượng. Không tự
+chỉnh Word/PPT của nhóm. Các giới hạn như in thủ công, chuyển khoản xác
+nhận thủ công, một đặt chỗ hiệu lực/bàn và không tách hóa đơn vẫn giữ.

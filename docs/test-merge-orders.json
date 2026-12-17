@@ -1,0 +1,146 @@
+[
+  {
+    "id": "HN01",
+    "name": "Thu ngân đặt bàn, nhận khách và trả bàn chưa order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN02",
+    "name": "Thu ngân hủy đặt bàn; kho không được đặt",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN03",
+    "name": "Thu ngân gộp bàn trống, chọn bàn chính khác thứ tự",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN04",
+    "name": "Gộp bàn đang phục vụ với bàn trống chọn bàn chính trống",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN05",
+    "name": "Order trước gộp bị vô hiệu phiên bản",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN06",
+    "name": "Từ chối gộp nhóm đã tồn tại",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN07",
+    "name": "Thanh toán nhóm giữ nhãn bàn và giải phóng cả hai",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN08",
+    "name": "Hai order độc lập hợp nhất theo bàn chính người dùng chọn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN09",
+    "name": "Cộng món cùng giá/ghi chú, giữ số đã lên và ghi chú hai order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN10",
+    "name": "Gộp không đổi tồn thực, lượng giữ và số phiếu kho",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN11",
+    "name": "Order nguồn lưu lịch sử, khóa chỉnh sửa, hủy và thanh toán",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN12",
+    "name": "Không dùng xác nhận thanh toán cũ của bàn chính",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN13",
+    "name": "Thanh toán hợp nhất chỉ trừ kho một lần, không tạo hóa đơn nguồn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN14",
+    "name": "Khác đơn giá hoặc ghi chú giữ từng dòng riêng, không sai tiền",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN15",
+    "name": "UC07 cập nhật và sửa xác nhận đúng một dòng trong món trùng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN16",
+    "name": "API cũ thiếu mã dòng khi có món trùng bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN17",
+    "name": "Hủy order gộp tính đúng hao hụt nhiều dòng cùng món",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN18",
+    "name": "Phiên bản thay đổi sau chọn bàn: từ chối, không mất order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN19",
+    "name": "Bàn đặt trước, khác tầng, thiếu sức chứa, sai quyền bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN20",
+    "name": "Đúng giờ ngừng nhận món chặn cả gộp bàn trống lẫn order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN21",
+    "name": "Thanh toán trước khi gộp: không gộp order đã chốt",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN22",
+    "name": "CSDL đọc lại sau khởi động, khóa ngoại và 21 bảng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN23",
+    "name": "Lỗi ghi cuối giao dịch rollback order, nhóm và kho",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "HN24",
+    "name": "Gộp đồng thời thanh toán: chỉ một giao dịch thành công",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  }
+]

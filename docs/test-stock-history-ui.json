@@ -1,0 +1,17 @@
+{
+  "passed": 12,
+  "checks": [
+    "Biểu mẫu tồn món có 15 đơn vị, tên tự gợi ý",
+    "Món mới có 12 suất khả dụng",
+    "Tồn kho 3000 ml hiển thị đúng",
+    "Nút nhập kho trực tiếp cập nhật tồn",
+    "Khả dụng sau nhập kho thành 14 suất",
+    "Hiện lý do 0 suất và nút thiết lập tồn",
+    "Thiết lập tồn cho món cũ thành công",
+    "Thêm nguyên liệu có tồn đầu theo phần",
+    "Mặc định tất cả hóa đơn, bao gồm ngày cũ",
+    "Lọc hôm nay không làm mất hóa đơn trong CSDL",
+    "Tất cả khôi phục lịch sử",
+    "Không lỗi JavaScript"
+  ]
+}

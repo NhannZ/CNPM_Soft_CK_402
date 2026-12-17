@@ -1,0 +1,97 @@
+[
+  {
+    "id": "PV01",
+    "name": "Order mới có 4 món chưa phục vụ",
+    "result": "PASS"
+  },
+  {
+    "id": "PV02",
+    "name": "Cập nhật 2 món hoàn tất, 1 món một phần",
+    "result": "PASS"
+  },
+  {
+    "id": "PV03",
+    "name": "Lưu trạng thái không đổi giá, tồn hay lượng giữ",
+    "result": "PASS"
+  },
+  {
+    "id": "PV04",
+    "name": "Từ chối số đã lên vượt số gọi",
+    "result": "PASS"
+  },
+  {
+    "id": "PV05",
+    "name": "Từ chối giảm qua API cập nhật order thông thường",
+    "result": "PASS"
+  },
+  {
+    "id": "PV06",
+    "name": "Phục vụ hoàn tác xác nhận của mình trong 5 phút",
+    "result": "PASS"
+  },
+  {
+    "id": "PV07",
+    "name": "Hoàn tác không lập phiếu kho hoặc đổi tổng tiền",
+    "result": "PASS"
+  },
+  {
+    "id": "PV08",
+    "name": "Từ chối sửa thiếu lý do",
+    "result": "PASS"
+  },
+  {
+    "id": "PV09",
+    "name": "Từ chối phiên bản cũ",
+    "result": "PASS"
+  },
+  {
+    "id": "PV10",
+    "name": "Số xác nhận không giảm bị từ chối",
+    "result": "PASS"
+  },
+  {
+    "id": "PV11",
+    "name": "Phục vụ không hoàn tác sau 5 phút",
+    "result": "PASS"
+  },
+  {
+    "id": "PV12",
+    "name": "Thu ngân sửa xác nhận sau 5 phút có lý do",
+    "result": "PASS"
+  },
+  {
+    "id": "PV13",
+    "name": "Phục vụ không hoàn tác xác nhận của tài khoản khác",
+    "result": "PASS"
+  },
+  {
+    "id": "PV14",
+    "name": "Nhân viên kho không được sửa xác nhận",
+    "result": "PASS"
+  },
+  {
+    "id": "PV15",
+    "name": "Chỉ hoàn tác phần tăng trong lần xác nhận gần nhất",
+    "result": "PASS"
+  },
+  {
+    "id": "PV16",
+    "name": "Sau đóng cửa vẫn xác nhận và sửa order mở",
+    "result": "PASS"
+  },
+  {
+    "id": "PV17",
+    "name": "Nhật ký có người thao tác, món và lý do",
+    "result": "PASS"
+  },
+  {
+    "id": "PV18",
+    "name": "Đã thanh toán không được sửa xác nhận",
+    "result": "PASS"
+  },
+  {
+    "id": "PV19",
+    "name": "Hai bàn gộp dùng chung trạng thái món",
+    "result": "PASS"
+  }
+]

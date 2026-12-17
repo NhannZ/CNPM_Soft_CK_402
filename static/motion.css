@@ -1,0 +1,42 @@
+/* V3 — chuyển động giao diện. Không chứa quy tắc nghiệp vụ. */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1);--motion-press:130ms;--motion-hover:220ms}
+.content{transform-origin:50% 0}
+.content[data-motion="leaving"]{pointer-events:none;will-change:opacity,transform}
+.content[data-motion="entering"]{will-change:opacity,transform}
+/* Khung điều hướng và topbar không tham gia animation đổi trang. */
+.content[data-motion="entering"] .metric,.content[data-motion="entering"] .grid-tables>.table-tile,.content[data-motion="entering"] .menu-grid>.dish{animation:soft-card-in 360ms var(--motion-ease) both}
+.content[data-motion="entering"] :is(.metric,.table-tile,.dish):nth-child(2n){animation-delay:35ms}
+.content[data-motion="entering"] :is(.metric,.table-tile,.dish):nth-child(3n){animation-delay:65ms}
+@keyframes soft-card-in{from{opacity:.3;translate:0 10px}to{opacity:1;translate:0 0}}
+.loading-state{animation:soft-loading-in 180ms ease 160ms both}
+@keyframes soft-loading-in{from{opacity:0}to{opacity:1}}
+/* Phản hồi khi nhấn: nén nhẹ, đổi bóng, gợn sóng từ vị trí con trỏ. */
+:is(.btn,.nav-btn,.table-tile,.dish){touch-action:manipulation;transition:transform var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease}
+:is(.btn,.nav-btn,.table-tile,.dish):not(:disabled):active{transform:scale(.95);transition-duration:var(--motion-press);box-shadow:inset 0 2px 5px #183b6b1f}
+.nav-btn:not(:disabled):active{transform:translateX(2px) scale(.96)}
+.nav-btn span:not(.motion-ink){transition:transform var(--motion-hover) var(--motion-ease)}
+.nav-btn:hover span:not(.motion-ink){transform:scale(1.14)}
+.ink-host{position:relative;overflow:hidden;isolation:isolate}
+.password-toggle.ink-host{position:absolute;border-radius:7px}
+.motion-ink,.nav-btn .motion-ink{display:block;position:absolute;z-index:2;max-width:none;pointer-events:none;border-radius:50%;background:currentColor;opacity:.22;transform:translate(-50%,-50%) scale(0);animation:soft-ripple 520ms cubic-bezier(.15,.55,.35,1) forwards}
+@keyframes soft-ripple{0%{opacity:.25;transform:translate(-50%,-50%) scale(0)}65%{opacity:.13}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(hover:hover) and (pointer:fine){
+  .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 14px #2454a526}
+  .table-tile:not(:disabled):hover,.dish:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 12px 24px #2454a52b}
+  .metric{transition:transform 240ms var(--motion-ease),box-shadow 240ms ease,border-color 240ms ease}
+  .metric:hover{transform:translateY(-3px);box-shadow:0 10px 24px #24436b17}
+  .dish-img{transition:background-color 200ms ease,letter-spacing 200ms ease}
+}
+/* Giữ trạng thái nhấn ưu tiên hơn hover khi cả hai cùng tồn tại. */
+.btn:not(:disabled):hover:active,.table-tile:not(:disabled):hover:active,.dish:not(:disabled):hover:active{transform:scale(.95);box-shadow:inset 0 2px 5px #183b6b1f}
+.content[data-motion="entering"] .hero,.content[data-motion="entering"] .panel{animation:soft-section-in 360ms var(--motion-ease) both}
+@keyframes soft-section-in{from{opacity:.45;translate:0 7px}to{opacity:1;translate:0 0}}
+/* Dialog và thông báo xuất hiện rõ ràng hơn; không trì hoãn đóng dialog. */
+dialog[open]{animation:soft-dialog-in 300ms var(--motion-ease)}
+dialog[open]::backdrop{animation:soft-backdrop-in 230ms ease-out}
+@keyframes soft-dialog-in{from{opacity:0;transform:translateY(17px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes soft-backdrop-in{from{opacity:0}to{opacity:1}}
+#toast{animation:soft-toast-in 280ms var(--motion-ease)}
+@keyframes soft-toast-in{from{opacity:0;transform:translateX(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.motion-ink{display:none!important}.content,.content *{animation:none!important;transition:none!important;transform:none!important;translate:none!important}.loading-state{opacity:1}dialog[open],#toast{animation:none!important}}
+@media print{.motion-ink{display:none!important}.content,.content *,dialog[open]{animation:none!important;transform:none!important;translate:none!important}}

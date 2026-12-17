@@ -1,0 +1,114 @@
+[
+  {
+    "id": "BS01",
+    "name": "Thanh toán vừa đủ",
+    "data": "1 bún 55.000; tiền mặt 55.000",
+    "expected": "Tiền thừa 0",
+    "actual": "Hóa đơn 1; tiền thừa 0",
+    "result": "PASS"
+  },
+  {
+    "id": "BS02",
+    "name": "Báo cáo với order mở/hủy",
+    "data": "1 paid; 1 open; 1 cancelled",
+    "expected": "Chỉ tính 55.000 đồng, 1 hóa đơn",
+    "actual": "1 hóa đơn; 55000 đồng",
+    "result": "PASS"
+  },
+  {
+    "id": "BS03",
+    "name": "Không có hóa đơn trong khoảng ngày",
+    "data": "2000-01-01 đến 2000-01-02",
+    "expected": "Danh sách rỗng",
+    "actual": "[]",
+    "result": "PASS"
+  },
+  {
+    "id": "BS04",
+    "name": "Voucher cố định",
+    "data": "55.000; giảm 10.000",
+    "expected": "45.000 đồng",
+    "actual": "{'subtotal': 55000, 'discount': 10000, 'tax': 0, 'total': 45000, 'voucher': 'FIXED'}",
+    "result": "PASS"
+  },
+  {
+    "id": "BS05",
+    "name": "Voucher hết hạn",
+    "data": "Mã EXPIRED hết hạn hôm qua",
+    "expected": "Từ chối",
+    "actual": "{\"detail\":\"Voucher không hợp lệ, hết hạn hoặc chưa đủ giá trị tối thiểu.\"}",
+    "result": "PASS"
+  },
+  {
+    "id": "BS06",
+    "name": "Tính VAT trên tiền sau giảm",
+    "data": "55.000; giảm 10.000; VAT 8%",
+    "expected": "48.600 đồng",
+    "actual": "{'subtotal': 55000, 'discount': 10000, 'tax': 3600, 'total': 48600, 'voucher': 'FIXED'}",
+    "result": "PASS"
+  },
+  {
+    "id": "BS07",
+    "name": "API chuyển khoản thiếu xác nhận",
+    "data": "Không có trường xác nhận đã nhận tiền",
+    "expected": "Không tạo hóa đơn nếu thiếu xác nhận riêng",
+    "actual": "HTTP 400; {\"detail\":\"Cần xác nhận đã nhận tiền chuyển khoản.\"}",
+    "result": "PASS"
+  },
+  {
+    "id": "BS08",
+    "name": "Tạo trùng mã voucher",
+    "data": "TEST20=20%, tạo lại 50%",
+    "expected": "Từ chối tạo mới trùng mã, giữ 20%",
+    "actual": "HTTP 409; giá trị 20%",
+    "result": "PASS"
+  },
+  {
+    "id": "BS09",
+    "name": "Trùng tên danh mục khác hoa thường",
+    "data": "TestCategory, testcategory",
+    "expected": "Từ chối trùng tên không phân biệt hoa thường",
+    "actual": "HTTP 409",
+    "result": "PASS"
+  },
+  {
+    "id": "BS10",
+    "name": "Thu ngân xem toàn bộ danh mục voucher",
+    "data": "GET /api/vouchers bằng thungan",
+    "expected": "403 nếu chỉ được tra voucher qua báo giá",
+    "actual": "HTTP 403",
+    "result": "PASS"
+  },
+  {
+    "id": "BS11",
+    "name": "Kiểm kê không chênh lệch",
+    "data": "Tồn thực tế bằng tồn hệ thống",
+    "expected": "Không tạo phiếu biến động bằng 0",
+    "actual": "HTTP 200; số phiếu 1 -> 1",
+    "result": "PASS"
+  },
+  {
+    "id": "BS12",
+    "name": "Hai yêu cầu thanh toán đồng thời",
+    "data": "2 tài khoản/phiên gửi pay cho cùng order",
+    "expected": "Một 200, một 409",
+    "actual": "[200, 409]",
+    "result": "PASS"
+  },
+  {
+    "id": "BS13",
+    "name": "Đọc lại hóa đơn để in",
+    "data": "GET bill hai lần",
+    "expected": "Không lập hóa đơn mới",
+    "actual": "2 hóa đơn không đổi; chỉ kiểm tra API đọc",
+    "result": "PASS"
+  },
+  {
+    "id": "BS14",
+    "name": "Chỉnh sửa order thiếu phiên bản",
+    "data": "Không gửi version",
+    "expected": "Từ chối nếu bắt buộc đối soát phiên bản",
+    "actual": "HTTP 409 khi thiếu version",
+    "result": "PASS"
+  }
+]

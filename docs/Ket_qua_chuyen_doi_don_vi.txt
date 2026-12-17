@@ -1,0 +1,43 @@
+RÀ SOÁT VÀ CHUYỂN ĐỔI ĐƠN VỊ TÍNH
+
+1. Nguyên nhân
+Bản trước bổ sung các đơn vị mới nhưng chỉ đổi dữ liệu khởi tạo. File SQLite
+cũ vẫn còn định lượng và tồn theo đơn vị cũ. Bản này xử lý cả CSDL hiện có.
+
+2. Dữ liệu thực tế trong bản sao ZIP người dùng đã gửi
+Trà đào: 15 lít, 0,25 lít/suất -> 15.000 ml, 250 ml/suất (60 suất).
+Nước suối: 40 cái, 1 cái/suất -> 40 chai, 1 chai/suất (36 khả dụng do giữ 4).
+Chè khúc bạch: 5 kg, 0,2 kg/suất -> 25 phần, 1 phần/suất (25 suất).
+6 món còn lại được kiểm tra; 5 món có công thức phù hợp, hủ tiếu nam vang
+chưa có định lượng trong nguồn nên không tự bịa công thức (0 suất).
+Tất cả 9 giá trị khả dụng trước/sau chuyển đổi giống nhau. Các dòng chi tiết
+order, phiếu kho cũ và đơn vị gốc của phiếu kho được bảo toàn.
+
+3. Cơ chế
+Tự chuyển đổi các mẫu đã biết khi khởi động trên dữ liệu cũ. Tạo mã nguyên
+liệu mới, quy đổi tồn thực/ngưỡng/công thức và lượng giữ tương đương, khóa mã
+cũ để lưu lịch sử, ghi chứng từ điều chỉnh và nhật ký, tăng phiên bản order
+mở bị ảnh hưởng. Không thêm bảng SQL hoặc cột. Không chạy lặp khi khởi động.
+Sao lưu riêng trước chuyển đổi nếu dùng CSDL mặc định trong dự án.
+Nguyên liệu khác có nút Đổi ĐVT; người dùng nhập hệ số thực tế, có xem trước.
+Đổi kg/g hoặc lít/ml dùng hệ số chuẩn. Không tự đoán kg/phần hoặc chai/ml
+cho hàng tùy chỉnh; không làm tròn nếu không thể biểu diễn chính xác.
+Mã cũ không dùng để lập phiếu hoặc định lượng; có thể xem bằng bộ lọc kho.
+Phiếu kho lịch sử vẫn hiển thị kg/lít/cái nếu được lập trước chuyển đổi.
+
+4. Kiểm thử thực thi đợt này
+- 163/163 ca/điều kiện API hồi quy từ 8 bộ kiểm thử trước.
+- 1 kịch bản chuyển đổi lược đồ CSDL cũ đạt.
+- 20/20 điều kiện API bổ sung về chuyển đơn vị.
+- 10/10 kiểm tra giao diện chuyển đơn vị bằng Chromium qua ASGI TestClient.
+- 12/12 kiểm tra giao diện kho/lịch sử cũ; 9/9 kiểm tra chuyển động cũ.
+- Trên bản sao database thực tế: khởi động tạo backup, chuyển đổi, thanh toán
+  order 688.000đ đang mở, khởi động lại và đọc hóa đơn thành công; số tồn nước
+  suối còn 36 chai. File gốc không bị thay đổi. Dữ liệu này không được đóng gói.
+- Chưa chạy lại các bộ UI gộp bàn, hợp nhất, UC07, experience trong đợt này;
+  chưa thử trên máy Windows của nhóm.
+
+5. Đồng bộ tài liệu
+Cập nhật UC13, UC14, đặc tả màn hình kho/định lượng, thuật giải đổi đơn vị,
+kiểm thử và quy định ghi chứng từ. Không đổi số bảng CSDL (21), chỉ thêm
+bản ghi đơn vị và mã nguyên liệu chuyển đổi. Word/PPT chưa sửa.

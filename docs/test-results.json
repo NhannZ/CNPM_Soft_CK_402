@@ -1,0 +1,247 @@
+[
+  {
+    "id": "TC01",
+    "name": "Chưa đăng nhập bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 113.4
+  },
+  {
+    "id": "TC02",
+    "name": "Mật khẩu sai bị từ chối",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 145.7
+  },
+  {
+    "id": "TC03",
+    "name": "Đăng nhập bốn vai trò",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 583.0
+  },
+  {
+    "id": "TC04",
+    "name": "Phục vụ không được truy cập tài khoản",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 5.4
+  },
+  {
+    "id": "TC05",
+    "name": "Tra cứu thực đơn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 11.1
+  },
+  {
+    "id": "TC06",
+    "name": "Đặt bàn vượt sức chứa bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 6.4
+  },
+  {
+    "id": "TC07",
+    "name": "Đặt bàn và không đặt trùng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 46.0
+  },
+  {
+    "id": "TC08",
+    "name": "Nhận khách đã đặt",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 14.2
+  },
+  {
+    "id": "TC09",
+    "name": "Tạo order 2 bún, 2 trà",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 16.7
+  },
+  {
+    "id": "TC10",
+    "name": "Không tạo hai order mở trên cùng bàn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 7.9
+  },
+  {
+    "id": "TC11",
+    "name": "Giữ nguyên liệu nhưng chưa trừ tồn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 11.7
+  },
+  {
+    "id": "TC12",
+    "name": "Order vượt tồn bị rollback",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 34.9
+  },
+  {
+    "id": "TC13",
+    "name": "Cập nhật trạng thái món đã phục vụ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 13.5
+  },
+  {
+    "id": "TC14",
+    "name": "Phục vụ không được hủy món đã lên",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 10.9
+  },
+  {
+    "id": "TC15",
+    "name": "Không sửa định lượng khi đang có order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 6.0
+  },
+  {
+    "id": "TC16",
+    "name": "Voucher sai bị từ chối",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 18.6
+  },
+  {
+    "id": "TC17",
+    "name": "Voucher 10% tính đúng 144.000",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 14.0
+  },
+  {
+    "id": "TC18",
+    "name": "Tiền khách đưa thiếu không lập hóa đơn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 42.4
+  },
+  {
+    "id": "TC19",
+    "name": "Phục vụ không được chốt hóa đơn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 10.4
+  },
+  {
+    "id": "TC20",
+    "name": "Thanh toán đúng và trả tiền thừa",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 22.7
+  },
+  {
+    "id": "TC21",
+    "name": "Hóa đơn và số tiền thừa đúng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 62.8
+  },
+  {
+    "id": "TC22",
+    "name": "Thanh toán lần hai bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 6.9
+  },
+  {
+    "id": "TC23",
+    "name": "Bàn trống và tồn kho giảm đúng một lần",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 42.6
+  },
+  {
+    "id": "TC24",
+    "name": "Nhập kho 1,25 kg",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 48.2
+  },
+  {
+    "id": "TC25",
+    "name": "Xuất quá tồn bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 10.3
+  },
+  {
+    "id": "TC26",
+    "name": "Kiểm kê đúng số lượng thực tế",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 38.3
+  },
+  {
+    "id": "TC27",
+    "name": "Báo cáo đúng doanh thu và món bán",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 16.7
+  },
+  {
+    "id": "TC28",
+    "name": "Cập nhật thực đơn, giữ giá hóa đơn cũ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 43.0
+  },
+  {
+    "id": "TC29",
+    "name": "Voucher vượt 100% bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 13.5
+  },
+  {
+    "id": "TC30",
+    "name": "Nhật ký có đúng thu ngân thanh toán",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 17.2
+  },
+  {
+    "id": "TC31",
+    "name": "Đổi mật khẩu và thu hồi phiên cũ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 311.5
+  },
+  {
+    "id": "TC32",
+    "name": "Đăng xuất thu hồi phiên",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 46.6
+  },
+  {
+    "id": "TC33",
+    "name": "Khóa tài khoản và chặn đăng nhập",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 30.0
+  },
+  {
+    "id": "TC34",
+    "name": "Ràng buộc FK và toàn vẹn cơ sở dữ liệu",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 1.3
+  },
+  {
+    "id": "TC35",
+    "name": "Dữ liệu hóa đơn đọc lại từ kết nối mới",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi",
+    "ms": 0.2
+  }
+]

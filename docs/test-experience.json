@@ -1,0 +1,24 @@
+{
+  "passed": 18,
+  "checks": [
+    "Trạng thái giờ mở ở thanh tiêu đề",
+    "Trang cũ đang rời và chưa bị thay",
+    "Tầng trệt có 8 bàn đúng dữ liệu và kiến trúc HTML",
+    "Hover bàn thực sự thay đổi transform",
+    "Tầng 1 có 4 bàn, vẫn cùng API",
+    "Lọc sức chứa giữ nguyên vị trí và làm mờ bàn không phù hợp",
+    "Chọn món cập nhật tổng tiền",
+    "Bàn đổi trạng thái đang phục vụ",
+    "Thay đổi 60 phút từ giao diện",
+    "Đóng thủ công hiển thị trạng thái",
+    "Bàn trống không có nút tạo order khi đóng",
+    "Order đang mở vẫn xem được nhưng không thêm món",
+    "Chuyển khoản có checkbox xác nhận bắt buộc",
+    "Thanh toán và hóa đơn vẫn hoạt động sau đóng quán",
+    "Sidebar giữ vị trí cuộn 457px → 457px",
+    "Mặt bằng cuộn độc lập trên màn hình nhỏ",
+    "Mở được 8 màn hình tra cứu/quản lý bổ sung",
+    "Không lỗi JavaScript"
+  ],
+  "method": "Chromium + ASGI TestClient, cơ sở dữ liệu tạm; đồng hồ nghiệp vụ 12:00"
+}

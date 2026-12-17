@@ -1,0 +1,98 @@
+[
+  {
+    "id": "GB01",
+    "name": "Thu ngân được gộp, kho bị chặn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB02",
+    "name": "Chặn chọn một bàn, trùng bàn và khác tầng",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB03",
+    "name": "Chặn vượt tổng sức chứa và không đổi trạng thái",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB04",
+    "name": "Đặt trước không được gộp",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB05",
+    "name": "Gộp bàn 6+4, cùng nhóm và cùng sức chứa 10",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB06",
+    "name": "Chặn gộp lặp, đặt bàn nhóm, trả bàn lẻ và tạo order bàn phụ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB07",
+    "name": "Order không hợp lệ rollback, nhóm vẫn chưa có order",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB08",
+    "name": "Hai bàn mở cùng order, tổng tiền và nhãn chung",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB09",
+    "name": "Chặn tách khi đã có order và chặn order mới trên bàn chính",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB10",
+    "name": "Thanh toán trả cả hai bàn, trừ kho một lần và giữ nhãn hóa đơn",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB11",
+    "name": "Có thể sử dụng lại bàn sau thanh toán, hóa đơn cũ không đổi",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB12",
+    "name": "Tách nhóm trước khi order, chặn gửi nhóm cũ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB13",
+    "name": "Hủy order giải phóng toàn bộ nhóm",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB14",
+    "name": "Chặn gộp order nếu thiếu thông tin đối soát phiên bản",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB15",
+    "name": "Sau giờ ngừng món không nhận nhóm mới",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  },
+  {
+    "id": "GB16",
+    "name": "Khóa ngoại và lưu lịch sử nhóm hợp lệ",
+    "result": "PASS",
+    "detail": "Đúng kết quả mong đợi"
+  }
+]

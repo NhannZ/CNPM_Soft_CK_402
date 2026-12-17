@@ -1,0 +1,22 @@
+{
+  "passed": 16,
+  "checks": [
+    "Thu ngân có nút gộp bàn",
+    "Thu ngân đặt bàn được",
+    "Thu ngân hủy đặt bàn được",
+    "Chọn được hai bàn đang phục vụ, bàn chính tự chỉ định",
+    "Hiển thị hai order và tổng tạm tính 245.000",
+    "Hiển thị xác nhận trước khi hợp nhất",
+    "Mở order chung trên bàn chính",
+    "Ba dòng giữ nguyên hai giá bún, cộng dồn trà",
+    "Màu trạng thái phục vụ còn nguyên",
+    "Mã dòng món trên DOM không trùng",
+    "Lưu trạng thái từng dòng món sau gộp",
+    "Bàn phụ hiển thị đã gộp",
+    "Mở bàn phụ vẫn đúng order chung",
+    "Hóa đơn chung đủ tiền và tên bàn",
+    "Thanh toán giải phóng cả hai bàn",
+    "Không lỗi JavaScript"
+  ],
+  "method": "Chromium + ASGI TestClient; CSDL tạm; giờ 12:00"
+}

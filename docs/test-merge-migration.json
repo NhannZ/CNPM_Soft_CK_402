@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Order mở và trạng thái phục vụ",
+    "Giá lịch sử và hóa đơn",
+    "Khóa ngoại",
+    "21 bảng",
+    "Khởi động lặp"
+  ]
+}

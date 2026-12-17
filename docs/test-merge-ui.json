@@ -1,0 +1,16 @@
+{
+  "passed": 10,
+  "checks": [
+    "Chọn 2 bàn trên mặt bằng và cộng 10 chỗ",
+    "Vượt sức chứa không xác nhận được",
+    "Cả hai bàn có mã nhóm chung",
+    "Tên order hiển thị cả hai bàn",
+    "Hai bàn vẫn cùng nhóm sau khi tạo order",
+    "Chọn bàn phụ mở đúng order chung",
+    "Hóa đơn hiển thị cả hai bàn",
+    "Thanh toán trả cả hai bàn",
+    "Tách nhóm chưa gọi món trả lại bàn",
+    "Không lỗi JavaScript"
+  ],
+  "method": "Chromium + ASGI TestClient; cơ sở dữ liệu tạm; đồng hồ 12:00"
+}

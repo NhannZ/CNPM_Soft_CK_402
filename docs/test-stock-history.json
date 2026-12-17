@@ -1,0 +1,28 @@
+{
+  "passed": 23,
+  "checks": [
+    "15 đơn vị, có ml, g, ly, chai, phần",
+    "Phân quyền kho và thiết lập tồn",
+    "Món chưa có định lượng hiển thị nguyên nhân, 0 suất",
+    "Không gọi món chưa có công thức",
+    "Thiết lập tồn cho món cũ: tạo phiếu, công thức, 20 suất",
+    "Chặn thiết lập lại làm trùng tồn hoặc ghi đè công thức",
+    "Món mới + tồn 3000 ml / 250 ml cho 12 suất",
+    "Tạo món và tồn lỗi phải rollback toàn bộ",
+    "Đơn vị không hợp lệ rollback",
+    "Lượng dùng 0 bị từ chối",
+    "Kho thêm nguyên liệu có tồn đầu đúng số lượng",
+    "Không đổi đơn vị nếu từng có phiếu kho",
+    "Nhập thêm 5 chai tăng khả dụng",
+    "Giữ 3 chai và 500 ml, chưa trừ tồn thực",
+    "Chặn sửa công thức trong order mở",
+    "Thanh toán trừ tồn đúng một lần, giải phóng giữ kho",
+    "Lịch sử mặc định và tổng số hóa đơn",
+    "Hóa đơn cũ hiển thị Tất cả nhưng không thuộc hôm nay",
+    "Khoảng ngày sai và truy cập trái quyền bị chặn",
+    "Khởi tạo lại hai lần không xóa hóa đơn, nhật ký, tồn",
+    "Tiến trình Python mới khởi động lại vẫn đọc hóa đơn",
+    "SQLite backup giữ hóa đơn, không ghi đè bản cũ",
+    "Toàn vẹn khóa ngoại sau các nghiệp vụ"
+  ]
+}

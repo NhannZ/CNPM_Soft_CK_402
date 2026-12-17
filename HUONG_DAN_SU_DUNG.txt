@@ -1,0 +1,273 @@
+SOFT QUÁN ĂN
+HƯỚNG DẪN SỬ DỤNG THEO VAI TRÒ
+Đồ án cuối kỳ Nhập môn Công nghệ phần mềm – Nhóm Soft
+
+1. CÀI ĐẶT, NÂNG CẤP VÀ BẢO TOÀN DỮ LIỆU
+
+1.1. Nếu đang sử dụng dự án Soft_QuanAn
+Dừng máy chủ (Ctrl+C). Sao lưu toàn bộ thư mục dự án, đặc biệt data, sang
+một vị trí khác. Không xóa hoặc thay data/quanan.db, không chép CSDL mẫu
+vào thư mục đang dùng. Giải nén gói code cập nhật, chép nội dung vào thư mục
+chứa trực tiếp app.py; chọn thay thế các file trùng. Giữ nguyên .venv và data.
+Trong PowerShell, kiểm tra:
+    Test-Path app.py
+    Test-Path .\.venv\Scripts\python.exe
+Nếu chưa thấy app.py và có thư mục Soft_QuanAn bên trong, dùng cd Soft_QuanAn.
+Nếu cả hai trả về True:
+    .\.venv\Scripts\python.exe app.py
+Hoặc chạy .\KHOI_DONG.bat. Mở http://127.0.0.1:8000/ và nhấn Ctrl+F5.
+Nếu chưa có .venv, thực hiện mục 1.2. Không cần cài lại Python khi đã chạy được.
+
+1.2. Cài mới
+Mở đúng thư mục chứa app.py và requirements.txt. Python 3.10 trở lên.
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe app.py
+Nếu không có py, dùng python. Có thể dùng KHOI_DONG.bat thay ba lệnh.
+Cần kết nối Internet khi cài thư viện lần đầu. Không mở index.html bằng Live
+Server vì các chức năng sử dụng API nội bộ. Máy chủ mặc định 127.0.0.1:8000.
+Nếu cổng bị chiếm, dừng máy chủ cũ. Tắt website đúng cách bằng Ctrl+C.
+
+1.3. Dữ liệu và sao lưu
+Cơ sở dữ liệu mặc định: data/quanan.db tính từ vị trí file db.py, không phụ
+thuộc thư mục đang đứng. Nếu có biến môi trường SOFT_DB, chương trình dùng
+đường dẫn được cấu hình; xem đường dẫn thật và số hóa đơn ở Terminal lúc chạy.
+Hóa đơn chỉ được lập sau khi thanh toán thành công. Order mở, nhật ký thao tác
+và phiếu kho không phải hóa đơn. Chương trình không tự xóa giao dịch lúc chạy.
+Lệnh kiểm tra (không tạo database nếu chưa có):
+    .\.venv\Scripts\python.exe database_tools.py info
+Lệnh sao lưu SQLite (có thể sao lưu nhất quán khi máy chủ đang chạy):
+    .\.venv\Scripts\python.exe database_tools.py backup
+Bản sao mặc định nằm trong data/backups. Lần khởi động đầu tiên trong ngày,
+nếu đã có database mặc định, ứng dụng cũng tạo bản sao tự động trước init.
+Bản sao tự động không áp dụng khi chạy với SOFT_DB riêng (ví dụ kiểm thử).
+Nên lưu thêm bản sao ngoài thư mục dự án; ví dụ sao lưu vào ổ lưu trữ khác.
+Tìm file database cũ trong Downloads/Documents bằng PowerShell:
+    Get-ChildItem "$HOME\Downloads","$HOME\Documents" -Filter quanan.db -Recurse -File -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime
+Kiểm tra từng file nghi ngờ bằng:
+    .\.venv\Scripts\python.exe database_tools.py info --db "DUONG_DAN_FILE_DB_CU"
+Chỉ khôi phục khi đã xác định đúng bản sao. Dừng server, sao lưu database
+đang dùng, giữ nguyên cả bản cũ và bản mới. Chép bản sao cần khôi phục vào
+đúng đường dẫn data/quanan.db; nếu còn file WAL/SHM, cần sao lưu nhất quán
+và dừng toàn bộ kết nối, không ghép WAL của hai bản khác nhau. Không tự gộp
+hai database vì mã order/hóa đơn có thể trùng. Các file database và backup
+không được đưa vào Git; cần chuyển riêng nếu muốn dùng chung dữ liệu.
+
+2. TÀI KHOẢN VÀ QUYỀN TRUY CẬP
+Tài khoản mặc định trên CSDL mới (mật khẩu Soft@123):
+    admin   : Quản lý – toàn bộ chức năng.
+    phucvu  : Phục vụ – sơ đồ, đặt/gộp bàn, order, trạng thái món, tra cứu.
+    thungan : Thu ngân – các chức năng bàn/order/phục vụ, thanh toán,
+              hóa đơn, nhật ký, tra cứu thực đơn.
+    kho     : Quản lý kho – tra cứu thực đơn, kho, định lượng, phiếu kho.
+Mọi vai trò xem được giờ hoạt động, đổi mật khẩu và đăng xuất; chỉ quản lý
+được thay lịch. Quản lý được quản lý thực đơn, voucher, tài khoản, tham số,
+báo cáo. Nhân viên kho không thanh toán, gộp bàn, đặt bàn hoặc sửa giá món.
+Các quyền được kiểm tra tại API, không chỉ ẩn nút. Nếu dùng database cũ thì
+mật khẩu đã đổi vẫn giữ nguyên. Đổi mật khẩu mặc định trước khi dùng thật.
+
+3. QUẢN LÝ (admin)
+3.1. Tổng quan
+Đăng nhập; màn hình Tổng quan cho biết doanh thu/hóa đơn hôm nay, tình trạng
+bàn và cảnh báo kho. Chọn Làm mới để cập nhật. Doanh thu chỉ lấy hóa đơn
+đã thanh toán, không lấy order mở. Xem báo cáo theo khoảng ngày tại Báo cáo.
+3.2. Giờ hoạt động
+Mở Giờ hoạt động. Nhập giờ mở, giờ đóng và chọn 30 hoặc 60 phút ngừng nhận
+món trước đóng cửa. Lưu giờ hoạt động. Ví dụ 08:00–22:00, ngừng 21:30.
+Đóng quán ngay: chặn khách/món mới; order cũ vẫn phục vụ và thanh toán được.
+Mở lại theo lịch: bỏ khóa thủ công nhưng vẫn tuân thủ giờ đã đặt.
+Đặt bàn phải ở tương lai, trong giờ nhận khách; quán đóng thủ công không
+nhận đặt hôm nay. Chưa hỗ trợ ca qua đêm hoặc nhiều đặt chỗ cùng một bàn.
+Nếu cần test ngoài giờ, tạm đặt 00:00–23:59 và ngừng trước 30 phút, bật lại
+lịch. Phải chọn giờ test trước 23:29; khôi phục cấu hình sau khi test.
+3.3. Thực đơn – món chế biến
+Thực đơn > Thêm danh mục nếu cần. Thêm món, chọn danh mục, nhập tên, giá,
+mô tả, trạng thái. Không chọn quản lý món bán sẵn nếu món dùng nhiều nguyên
+liệu. Lưu. Món sẽ hiện 0 suất và Chưa có định lượng cho đến khi khai báo
+công thức. Vào Kho nguyên liệu, thêm nguyên liệu và nhập tồn nếu thiếu.
+Vào Định lượng (hoặc nút Định lượng trên dòng món), chọn đúng món, Thêm
+nguyên liệu từng dòng, nhập lượng dùng cho một suất theo đơn vị đang chọn,
+Lưu định lượng. Không đổi công thức khi món đang thuộc order mở.
+Ví dụ 1 suất bún cần 0,15 kg tôm và 0,18 kg bún; nhập 0.15 và 0.18 vào ô
+số (dấu chấm thập phân). Nếu dùng gram, 150 g và 180 g tương ứng nhưng chỉ
+được nhập theo đúng đơn vị kho đã chọn; không nhập 150 nếu đơn vị là kg.
+3.4. Thực đơn – món bán sẵn / đồ uống
+Thực đơn > Thêm món. Nhập tên (ví dụ Nước cam), giá, danh mục Đồ uống.
+Tích Quản lý món bán sẵn theo tồn riêng. Nhập tên hàng tồn, chọn đơn vị,
+lượng dùng mỗi suất, tồn đầu, tồn tối thiểu và giá nhập trên đơn vị kho.
+Ví dụ A: 20 chai nước suối; đơn vị Chai, lượng dùng 1, tồn đầu 20,
+tồn tối thiểu 5, giá nhập 4000. Kết quả 20 suất khả dụng.
+Ví dụ B: nước cam rót ly; đơn vị ml, lượng dùng 250, tồn đầu 3000,
+tồn tối thiểu 500. Kết quả 12 suất. Giá nhập nếu nhập theo ml là giá cho
+1 ml, không phải giá của cả ly. Ví dụ C: chè chia sẵn, đơn vị Phần,
+lượng dùng 1, tồn đầu 15. Kết quả 15 suất.
+Lưu: hệ thống tạo món, nguyên liệu/hàng tồn, định lượng và phiếu nhập tồn đầu
+trong cùng giao dịch. Tồn đầu bằng 0 không lập phiếu nhập. Nếu thông tin sai,
+không lưu dở dang. Đối với món cũ chưa có định lượng, dùng Thiết lập tồn.
+Không tạo tồn riêng trùng với nguyên liệu đã dùng; nếu đã có nguyên liệu,
+dùng Định lượng để liên kết. Món đã có công thức thì sửa qua Định lượng.
+Khả dụng không phải số nhập trực tiếp: với mỗi nguyên liệu, lấy tồn thực
+trừ lượng đã giữ, chia lượng dùng mỗi suất rồi lấy phần nguyên; món dùng
+nhiều nguyên liệu lấy giá trị nhỏ nhất. Món ngừng bán hoặc chưa có công thức
+không thể gọi mới. Nhập thêm tồn ở Kho nguyên liệu để tăng khả dụng.
+3.5. Sửa món / ngừng bán
+Thực đơn > Sửa. Cập nhật tên, giá, mô tả, danh mục hoặc trạng thái.
+Đơn giá/tên đã lưu trên order/hóa đơn cũ được giữ. Ngừng bán thay vì xóa.
+3.6. Khuyến mãi
+Khuyến mãi > Thêm voucher. Nhập mã duy nhất, tên, loại phần trăm hoặc số tiền,
+giá trị, ngày bắt đầu/kết thúc, đơn tối thiểu và trạng thái. Mã trùng bị chặn;
+chọn Sửa nếu cập nhật voucher cũ. Phần trăm tối đa 100. Một voucher/đơn.
+3.7. Báo cáo
+Báo cáo > chọn Hôm nay, 7 ngày, 30 ngày, Tất cả hoặc nhập khoảng ngày > Lọc.
+Xem doanh thu, số hóa đơn, tổng giảm giá, món bán chạy; Xuất CSV để lưu bảng
+món bán. Không tính order đang mở/hủy hoặc order nguồn đã hợp nhất.
+3.8. Tài khoản
+Tài khoản > Thêm tài khoản, nhập họ tên, tên đăng nhập, vai trò, số điện
+thoại, mật khẩu ít nhất 8 ký tự. Lưu. Sửa tài khoản để đổi vai trò, mật khẩu
+hoặc khóa. Không tự khóa/hạ quyền chính tài khoản quản lý đang sử dụng.
+Khi thay đổi tài khoản, phiên cũ có thể bị thu hồi.
+3.9. Tham số
+Tham số > Sửa. VAT là tỷ lệ tính tiền sau giảm giá; mặc định 0. Các tham số
+số liên hóa đơn/thời gian chờ là cấu hình lưu trữ, không có cơ chế in tự động
+hay tự đóng order theo thời gian. Đổi giờ ở Giờ hoạt động, không sửa lẻ.
+3.10. Các chức năng vận hành, kho, hóa đơn, nhật ký
+Quản lý cũng có thể thực hiện toàn bộ thao tác trong mục 4, 5 và 6.
+
+4. PHỤC VỤ (phucvu)
+4.1. Tra cứu thực đơn
+Tra cứu thực đơn > nhập tên hoặc danh mục; xem giá, số suất khả dụng và trạng
+thái. Không có quyền thêm/sửa giá hoặc voucher.
+4.2. Sơ đồ bàn
+Sơ đồ bàn & order > chọn Tầng trệt/Tầng 1, có bộ lọc sức chứa. Bàn trống
+có thể nhận khách; bàn đã đặt có thông tin khách; bàn đang phục vụ hiển thị
+order nếu có. Bàn thuộc nhóm hiển thị mã nhóm, bàn chính/bàn đã gộp.
+4.3. Đặt bàn, nhận khách, hủy đặt
+Chọn bàn trống > Đặt bàn > nhập tên, điện thoại nếu có, số khách, giờ đến >
+Xác nhận đặt bàn. Khi khách đến, chọn bàn đã đặt > Khách đã đến. Nếu khách
+hủy, chọn Hủy đặt bàn. Nếu khách đã đến nhưng chưa gọi món, có thể Trả bàn
+(chưa gọi món), ghi lý do. Không dùng trả bàn để xóa order đang mở.
+4.4. Gộp bàn / hợp nhất order
+Trong giờ nhận khách, chọn Gộp bàn. Chọn tối thiểu 2 bàn cùng tầng, trống hoặc
+đang phục vụ chưa thuộc nhóm. Nhập số khách, chọn bàn chính. Không gộp bàn
+đã đặt trước, bàn thuộc nhóm khác, hoặc vượt sức chứa. Xác nhận gộp.
+Nếu các bàn chưa có order, tạo nhóm để gọi món chung. Nếu có order mở, xem
+bảng order nguồn, tổng tiền và bàn chính, chọn Xác nhận hợp nhất. Hệ thống
+bảo toàn giá lịch sử, ghi chú, số đã phục vụ; các dòng cùng thông tin mới
+được cộng dồn. Order nguồn đóng do gộp, không trừ kho hoặc lập hóa đơn lúc
+này. Nhấn bất kỳ bàn trong nhóm để mở order chung. Chỉ tách nhóm chưa gọi
+món, ghi lý do; không chia hóa đơn hay tách nhóm đã có order.
+4.5. Tạo order và cập nhật
+Chọn bàn trống/đã nhận khách > Tạo order. Tìm món theo tên/danh mục, nhấn món
+để thêm; chỉnh số lượng và ghi chú. Nhấn Gửi order để lưu. Bàn thành đang
+phục vụ. Chọn lại bàn để xem danh sách; thêm/giảm món rồi Lưu cập nhật.
+Món hết, ngừng bán hoặc chưa định lượng không được gọi mới. Khi hết giờ
+nhận món, không tạo/thêm/tăng số lượng nhưng có thể hoàn tất order cũ.
+4.6. Phục vụ món (UC07)
+Mở bàn có order > Chế độ phục vụ. Nhấn +1 phần hoặc Đã lên đủ theo từng
+món. Xám: chưa lên; vàng: lên một phần; xanh: đủ. Thanh tiến độ phản ánh
+số phần đã lên. Nhấn Lưu cập nhật; khi mở lại, trạng thái giữ nguyên.
+Hoàn tác nháp: hủy thay đổi chưa lưu. Sửa xác nhận: dùng khi xác nhận nhầm
+đã lưu, nhập số phần thực tế và lý do; phục vụ chỉ được sửa lần xác nhận
+của mình trong 5 phút theo giới hạn hệ thống. Quản lý/thu ngân có quyền sửa
+khi order mở; không sửa order đã thanh toán. Sửa xác nhận không giảm số
+món gọi, không thay đổi tiền/kho. Hủy món đã phục vụ là nghiệp vụ khác.
+4.7. Hủy order
+Trong order, Hủy order > nhập lý do. Nếu có món đã phục vụ, cần quyền
+quản lý/thu ngân; phần đã dùng ghi hao hụt. Khi hủy hợp lệ, giải phóng bàn
+hoặc cả nhóm. Nhân viên phục vụ không được thanh toán.
+
+5. THU NGÂN (thungan)
+Có quyền xem/đặt/nhận/hủy đặt bàn, gộp bàn, tạo/cập nhật order và phục vụ
+như mục 4. Ngoài ra có các chức năng sau.
+5.1. Thanh toán
+Chọn bàn đang phục vụ (hoặc bàn thuộc nhóm), lưu thay đổi nếu có > Thanh toán.
+Kiểm tra món, số lượng, đơn giá, tạm tính. Nhập voucher nếu có > Áp dụng;
+Bỏ mã nếu không dùng. Chọn tiền mặt hoặc chuyển khoản.
+Tiền mặt: nhập số tiền khách đưa đủ số phải trả; kiểm tra tiền thừa.
+Chuyển khoản: xác nhận đã thực nhận tiền (đối chiếu thủ công, không tích hợp
+ngân hàng). Nhấn Xác nhận thanh toán. Khi thành công, hóa đơn được tạo, tồn
+trừ đúng một lần, order đóng, bàn/cả nhóm về trống. Đây là lúc phát sinh
+hóa đơn, không phải khi chỉ gửi order hay đánh dấu đã phục vụ. Nếu có lỗi
+hoặc tổng tiền thay đổi, mở lại thanh toán và đối chiếu, không tạo trùng.
+5.2. Hóa đơn
+Hóa đơn > Lịch sử hóa đơn. Mặc định hiển thị tất cả hóa đơn; dòng trên bảng
+cho biết số đang hiển thị / tổng trong database. Chọn Hôm nay, 7 ngày, 30
+ngày, Tất cả hoặc nhập khoảng ngày. Tìm mã hóa đơn/bàn/thu ngân. Xem / In
+để xem chi tiết, chọn In hóa đơn để in hoặc lưu PDF qua trình duyệt.
+In lại không tạo hóa đơn mới. Đây là phiếu thanh toán nội bộ, không phải
+hóa đơn điện tử đã đăng ký với cơ quan thuế.
+5.3. Nhật ký giao dịch
+Nhật ký giao dịch > tìm tên người dùng/hành động/đối tượng/nội dung. Xem
+lịch sử ghi nhận, bao gồm đăng nhập, order, thanh toán, kho và sửa trạng
+thái. Nhật ký không sửa/xóa bằng giao diện. Thu ngân không quản lý voucher
+hay sửa giá món; có thể áp voucher tại thanh toán nếu biết mã hợp lệ.
+
+6. QUẢN LÝ KHO (kho)
+6.1. Kho nguyên liệu
+Kho nguyên liệu > Thêm nguyên liệu. Chọn đơn vị: kg, g, l, ml, cái, lon,
+chai, ly, phần, tô, chén, hộp, gói, quả, miếng. Nhập tồn tối thiểu và trạng
+thái, tồn đầu (nếu có), giá nhập mỗi đơn vị. Hệ thống lập phiếu nhập khi
+có tồn đầu dương. Tồn thực là lượng ghi nhận; đang giữ là lượng dành cho
+order mở; khả dụng là hiệu của hai lượng. Chọn Chỉ hiện tồn thấp để lọc.
+Sửa để thay tên, ngưỡng, trạng thái. Không đổi đơn vị của nguyên liệu đã có
+tồn, định lượng hoặc lịch sử phiếu; tránh hiểu nhầm dữ liệu cũ.
+6.2. Nhập kho nhanh
+Kho nguyên liệu > chọn dòng cần nhập > Nhập kho > nhập lượng theo ĐVT,
+đơn giá trên đơn vị, nhà cung cấp/lý do > Lưu phiếu nhập. Số lượng phải dương.
+6.3. Định lượng
+Định lượng > chọn món > Thêm nguyên liệu > chọn đúng nguyên liệu và nhập
+lượng dùng cho 1 suất > Lưu định lượng. Không trùng nguyên liệu, lượng phải
+dương. Không chọn nguyên liệu ngừng dùng. Không sửa công thức khi món có
+order đang mở, để tránh thay đổi lượng giữ và tiêu hao.
+6.4. Phiếu kho
+Phiếu kho > Nhập kho, Xuất kho hoặc Kiểm kê. Nhập lý do; Thêm dòng nếu cần;
+chọn nguyên liệu, lượng, đơn giá nhập (chỉ phiếu nhập) > Lưu phiếu.
+Nhập: cộng tồn. Xuất: giảm tồn và không được xâm phạm lượng đã giữ.
+Kiểm kê: nhập tồn thực tế đo được, không phải số chênh lệch. Chênh lệch 0
+chỉ ghi nhật ký, không lập phiếu biến động. Xem Chi tiết phiếu để đối chiếu.
+Phiếu Tiêu hao bán hàng tự tạo khi thanh toán, không lập thêm phiếu xuất
+thủ công cho cùng món đã bán. Hao hụt do hủy món đã phục vụ ghi phiếu riêng.
+6.5. Thay cách quản lý chè/nước của dữ liệu cũ
+Bản cập nhật không tự đổi kg thành phần hoặc lít thành ml trên các bản ghi
+cũ, vì các số lượng, công thức và phiếu kho lịch sử cần giữ đúng đơn vị.
+Nếu muốn theo dõi chè theo phần: chờ hoàn tất mọi order có món đó; đo số
+phần thực có. Tạo nguyên liệu mới tên khác (ví dụ Chè khúc bạch chia phần),
+đơn vị Phần, tồn đầu 0. Nếu chuyển tồn cũ thành hàng chia phần, xuất hết lượng
+thực tế chuyển đổi ở nguyên liệu cũ (ghi lý do), nhập số phần thực đếm ở
+nguyên liệu mới (ghi lý do tương ứng), chỉnh định lượng món Chè khúc bạch
+sang nguyên liệu mới với lượng dùng 1 phần/suất. Nếu mua mẻ mới, nhập hàng
+mới theo chứng từ; không nhập trùng hàng cũ. Ngừng dùng nguyên liệu cũ khi
+không còn tồn/công thức đang sử dụng. Không xóa lịch sử phiếu kho.
+Tương tự nước suối theo Chai, nước rót theo ml (250 ml/ly chẳng hạn).
+Mẫu dữ liệu khởi tạo mới dùng chai cho nước suối, phần cho chè; các CSDL
+hiện có vẫn giữ đơn vị và số liệu gốc để bảo toàn lịch sử.
+
+7. CHỨC NĂNG CHUNG
+Đổi mật khẩu ở cuối menu: nhập mật khẩu hiện tại, mật khẩu mới và xác nhận.
+Đăng nhập lại sau khi đổi. Đăng xuất khi kết thúc phiên. Nếu có nháp order
+chưa lưu, hệ thống cảnh báo khi rời trang. Chuyển trang có hiệu ứng; có thể
+giảm hiệu ứng theo cài đặt giảm chuyển động của hệ điều hành/trình duyệt.
+
+8. KỊCH BẢN KIỂM TRA LIÊN PHÂN HỆ (TRÊN BẢN SAO DỮ LIỆU)
+1. Admin đặt giờ hoạt động phù hợp, tạo nước cam 20.000đ, tồn 3000 ml,
+   lượng dùng 250 ml/suất. Xác nhận 12 suất và có phiếu nhập.
+2. Kho nhập thêm 500 ml. Tra cứu lại 14 suất.
+3. Phục vụ đặt bàn, nhận khách; hoặc gộp bàn 03 + 04 cho 10 khách. Tạo order
+   2 ly nước cam và các món đủ tồn khác. Xác nhận từng phần và lưu; màu
+   trạng thái phải giữ khi mở lại. Lượng giữ nước cam = 500 ml.
+4. Thu ngân mở bàn, kiểm tra tiền, áp voucher nếu đủ điều kiện, thanh toán.
+   Nước cam giảm 500 ml; lượng giữ trở về 0 nếu không có order khác.
+   Hóa đơn xuất hiện và bàn/nhóm về trống. Thử thanh toán lại: bị chặn.
+5. Admin kiểm tra doanh thu, kho, nhật ký. Dừng máy chủ rồi chạy lại cùng
+   thư mục. Hóa đơn vẫn có tại Hóa đơn > Tất cả; đối chiếu số đếm Terminal.
+6. Sao lưu database. Thử riêng các trường hợp nhập quá tồn, sai quyền,
+   gộp bàn không đủ chỗ, đặt ngoài giờ, sửa order đã đóng.
+
+9. KIỂM THỬ VÀ GIỚI HẠN
+API chạy với dữ liệu tạm, không ghi vào data/quanan.db. Các script có trong
+thư mục tests. Chạy riêng từng script với Python của môi trường .venv.
+Các kiểm thử giao diện dùng Playwright: pip install playwright và
+python -m playwright install chromium (dùng Python trong .venv).
+Kết quả lần cập nhật xem docs/Ket_qua_ra_soat.txt; các ảnh 31–33 là minh
+chứng giao diện mới. Mặt bằng giả định, SQLite dùng nội bộ một máy chủ;
+chưa xác nhận toàn bộ trình duyệt/thiết bị Windows hay tải lớn tại quán.
